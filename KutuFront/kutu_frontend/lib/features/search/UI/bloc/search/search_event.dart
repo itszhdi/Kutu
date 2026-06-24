@@ -1,0 +1,15 @@
+part of 'search_bloc.dart';
+
+abstract class SearchEvent {}
+
+class SearchInitialized extends SearchEvent {}
+
+class SearchQueryChanged extends SearchEvent {
+  final String query;
+  SearchQueryChanged(this.query);
+}
+
+class SearchFilterApplied extends SearchEvent {
+  final FilterParamsModel params;
+  SearchFilterApplied(this.params);
+}

@@ -1,0 +1,68 @@
+/* Убираем лишние отступы body в React проекте */
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.camera-standalone-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+
+.viewfinder-wrap {
+  position: relative;
+  width: 100%;
+  flex-grow: 1;
+  overflow: hidden;
+  /* Можно добавить закругление, если Flutter его не делает */
+  border-radius: 24px; 
+  background: #000;
+}
+
+.webcam-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Заполняет всё пространство */
+}
+
+.camera-controls {
+  padding: 20px 10px;
+  display: flex;
+  justify-content: center;
+  background: white;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-main, .btn-secondary {
+  flex: 1;
+  height: 54px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-main {
+  background: #000;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #757575;
+  color: #fff;
+}
+
+.btn-main:active {
+  background: #333;
+}

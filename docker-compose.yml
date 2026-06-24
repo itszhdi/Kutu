@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: kutu_db
+    restart: always
+    environment:
+      POSTGRES_DB: Kutu
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234567
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d Kutu"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./KutuBack/KutuBackend
+      dockerfile: Dockerfile
+    container_name: kutu_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./KutuBack/KutuBackend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:1234567@db:5432/Kutu
+    ports:
+      - "8000:8000"
+    volumes:
+      # Bind-mount the host's static folder so seed images + new uploads
+      # are shared with the host (and survive container rebuilds without
+      # depending on what's baked into the image / .dockerignore).
+      - ./KutuBack/KutuBackend/static:/app/static
+
+volumes:
+  db_data:

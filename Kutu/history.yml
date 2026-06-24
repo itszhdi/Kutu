@@ -1,0 +1,17 @@
+info:
+  name: history
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: http://localhost:8000/api/v1/analyse/history
+  auth:
+    type: bearer
+    token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiYWNjZXNzIiwic3ViIjoiMzciLCJlbWFpbCI6InN0dWRpbmd6aGFrZGlAcHJvdG9uLm1lIiwidXNlcm5hbWUiOiJcdTA0MTBcdTA0M2JcdTA0MzhcdTA0M2RcdTA0MzAiLCJleHAiOjE3NzY5NDM0MjYsImlhdCI6MTc3Njk0MjUyNn0.A5jyBTeLq8eBPHExHmRb3XyB_hLJvMXlgkaQmwBDayLTahnisTFFBgmZCx73R4upJp2hf565avxWSKVaV3lutqM0lFnfM-8DMWZnt3FocO0Fil09WPz_5OJxhaItA01mB1Clg66lyPnLm-9ORUmzqSwr4OLJ8sJUg7UXEBzzLl0eGPChDJ2bN8M1rRbRlPispCxrJMwWLmLF5szBVNl6giHBADHPUGpvFpRuo1i65RwQ6HwitNeo7kfRgLs3MoPbjByudyfhqsV1NzI63DERxUeu7Ji_fMWbmxLsazG_bNLbpynaQ9I01pH1qmSZoI0KnlTcaTInuv96KMgWxb_a1Q
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
