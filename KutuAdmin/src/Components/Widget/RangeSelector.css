@@ -1,0 +1,32 @@
+.range-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--glass-bg-strong, var(--glass-bg));
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.range-selector button {
+    border: none;
+    background: none;
+    padding: 6px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: background 0.2s ease, color 0.2s ease;
+    font-family: var(--font-family-main);
+}
+
+.range-selector button.active {
+    background: var(--accent-blue, #4D85C0);
+    color: #fff;
+}
+
+.range-selector button:hover:not(.active) {
+    background: var(--glass-bg-hover, rgba(0, 0, 0, 0.04));
+    color: var(--text-primary);
+}

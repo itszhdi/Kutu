@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение электронной почты</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f0f2f5;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f0f2f5;">
+    <tr>
+        <td align="center" style="padding: 40px 16px;">
+
+            <!-- Card -->
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0"
+                   style="max-width: 520px; background-color: #ffffff; border-radius: 20px; box-shadow: 0 2px 24px rgba(0,0,0,0.08); overflow: hidden;">
+
+                <!-- Logo Row -->
+                <tr>
+                    <td align="center" style="padding: 40px 40px 28px;">
+                        <img
+                            src="https://cdn-icons-png.flaticon.com/512/115/115524.png"
+                            alt="Kutu"
+                            width="120"
+                            height="60"
+                            style="display: block; height: 60px; width: auto; max-width: 200px;"
+                        />
+                    </td>
+                </tr>
+
+                <!-- Divider -->
+                <tr>
+                    <td style="padding: 0 40px;">
+                        <div style="height: 1px; background-color: #ebebeb;"></div>
+                    </td>
+                </tr>
+
+                <!-- Title -->
+                <tr>
+                    <td align="center" style="padding: 36px 40px 8px;">
+                        <h1 style="font-family: 'Jost', sans-serif; font-size: 22px; font-weight: 700; color: #111111; margin: 0; letter-spacing: -0.3px;">
+                            Ваш одноразовый код!
+                        </h1>
+                    </td>
+                </tr>
+
+                <!-- Subtitle -->
+                <tr>
+                    <td align="center" style="padding: 8px 40px 28px;">
+                        <p style="font-family: 'Jost', sans-serif; font-size: 18px; color: #888888; margin: 0; line-height: 1.5;">
+                            Используйте этот код для подтверждения почты в Kutu
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- OTP Digits -->
+                <tr>
+                    <td align="center" style="padding: 0 24px 28px;">
+                        <table role="presentation" cellspacing="0" cellpadding="0" align="center">
+                            <tr>
+                                <!-- Унифицированные ячейки для всех цифр -->
+                                <td style="padding: 0 4px;">
+                                    <div style="width:50px; height:64px; border:1.5px solid #F18F8E; border-radius:12px; text-align:center; line-height:64px; font-family:'Jost', monospace; font-size:28px; font-weight:700; color:#F18F8E; background-color:#fdf2f2;">{digit1}</div>
+                                </td>
+                                <td style="padding: 0 4px;">
+                                    <div style="width:50px; height:64px; border:1.5px solid #F18F8E; border-radius:12px; text-align:center; line-height:64px; font-family:'Jost', monospace; font-size:28px; font-weight:700; color:#F18F8E; background-color:#fdf2f2;">{digit2}</div>
+                                </td>
+                                <td style="padding: 0 4px;">
+                                    <div style="width:50px; height:64px; border:1.5px solid #F18F8E; border-radius:12px; text-align:center; line-height:64px; font-family:'Jost', monospace; font-size:28px; font-weight:700; color:#F18F8E; background-color:#fdf2f2;">{digit3}</div>
+                                </td>
+                                <td style="padding: 0 4px;">
+                                    <div style="width:50px; height:64px; border:1.5px solid #F18F8E; border-radius:12px; text-align:center; line-height:64px; font-family:'Jost', monospace; font-size:28px; font-weight:700; color:#F18F8E; background-color:#fdf2f2;">{digit4}</div>
+                                </td>
+                                <td style="padding: 0 4px;">
+                                    <div style="width:50px; height:64px; border:1.5px solid #F18F8E; border-radius:12px; text-align:center; line-height:64px; font-family:'Jost', monospace; font-size:28px; font-weight:700; color:#F18F8E; background-color:#fdf2f2;">{digit5}</div>
+                                </td>
+                                <td style="padding: 0 4px;">
+                                    <div style="width:50px; height:64px; border:1.5px solid #F18F8E; border-radius:12px; text-align:center; line-height:64px; font-family:'Jost', monospace; font-size:28px; font-weight:700; color:#F18F8E; background-color:#fdf2f2;">{digit6}</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- Expiry Notice -->
+                <tr>
+                    <td align="center" style="padding: 0 40px 28px;">
+                        <p style="font-family: 'Jost', sans-serif; font-size: 16px; color: #666666; margin: 0; line-height: 1.6;">
+                            Этот код действителен <strong style="color: #111111;">15 минут</strong>. Пожалуйста, не передавайте его никому.
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- Support Links -->
+                <tr>
+                    <td align="center" style="padding: 0 45px 36px;">
+                        <p style="font-family: 'Jost', sans-serif; font-size: 16px; color: #aaaaaa; margin: 0; line-height: 1.8;">
+                            Если у вас возникли вопросы, свяжитесь с нами: <br>
+                            <a href="mailto:kutu.app.services@gmail.com" style="color: #F18F8E; text-decoration: none; font-weight: 500;">Написать на почту</a>
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- Divider -->
+                <tr>
+                    <td style="padding: 0 40px;">
+                        <div style="height: 1px; background-color: #ebebeb;"></div>
+                    </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                    <td align="center" style="padding: 24px 40px 32px;">
+
+                        <p style="font-family: 'Jost', sans-serif; font-size: 12px; color: #bbbbbb; margin: 0 0 8px;">
+                            © 2026 Kutu. Все права защищены.
+                        </p>
+                        <p style="font-family: 'Jost', sans-serif; font-size: 11px; color: #cccccc; margin: 0; line-height: 1.5;">
+                            Это автоматическое письмо — пожалуйста, не отвечайте на него.
+                            <br>
+                            Если вы не запрашивали код, просто проигнорируйте это сообщение.
+                        </p>
+                    </td>
+                </tr>
+
+            </table>
+            <!-- /Card -->
+        </td>
+    </tr>
+</table>
+</body>
+</html>

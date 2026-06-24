@@ -1,0 +1,154 @@
+/* =====================================================
+   GLASS DESIGN SYSTEM — Shared utility classes
+   Theme-aware: reads from CSS variables in App.css
+   ===================================================== */
+
+/* ---- Core glass surfaces ---- */
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass:hover {
+    background: var(--glass-bg-hover);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.glass-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+}
+
+/* ---- Inputs ---- */
+
+.glass-input {
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-family-main);
+    font-size: 14px;
+    padding: 9px 14px;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.glass-input::placeholder {
+    color: var(--text-muted);
+}
+
+.glass-input:focus {
+    border-color: var(--accent-blue);
+    background: var(--glass-bg-hover);
+}
+
+/* ---- Buttons ---- */
+
+.glass-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-family: var(--font-family-main);
+    cursor: pointer;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.glass-btn-primary:hover {
+    background: rgba(77, 133, 192, 0.85);
+    box-shadow: 0 4px 14px rgba(77, 133, 192, 0.28);
+}
+
+.glass-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glass-bg-strong);
+    color: var(--text-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-family: var(--font-family-main);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.glass-btn-secondary:hover {
+    background: var(--glass-bg-hover);
+}
+
+.glass-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    color: var(--text-muted);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-family: var(--font-family-main);
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.glass-btn-ghost:hover {
+    color: var(--text-primary);
+    background: var(--glass-bg-hover);
+}
+
+/* ---- Status badges ---- */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-red    { background: var(--status-danger-bg);  color: var(--accent-red); }
+.badge-blue   { background: var(--status-blue-bg);    color: var(--accent-blue); }
+.badge-purple { background: var(--status-purple-bg);  color: var(--accent-purple); }
+.badge-amber  { background: var(--status-amber-bg);   color: var(--accent-amber); }
+.badge-green  { background: var(--status-green-bg);   color: var(--accent-green); }
+.badge-grey   { background: var(--status-grey-bg);    color: var(--text-secondary); }
+
+/* Role badges used in DataTable */
+.ADMIN       { background: var(--status-blue-bg);   color: var(--accent-blue); }
+.USER        { background: var(--status-grey-bg);   color: var(--text-secondary); }
+.ORGANISATOR { background: var(--status-purple-bg); color: var(--accent-purple); }
+
+/* ---- Layout helpers ---- */
+
+.page-container {
+    padding: 24px;
+    font-family: var(--font-family-main);
+    animation: fadeIn 0.4s ease;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}

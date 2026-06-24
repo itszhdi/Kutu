@@ -1,0 +1,490 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    font-weight: 400;
+}
+
+/* =========================================================
+   LIGHT THEME (DEFAULT)
+   ========================================================= */
+:root {
+    --font-family-main: 'Jost', sans-serif;
+    --btn-primary-text: #ffffff;
+
+    /* --- Backgrounds --- */
+    --bg-body:          #f4f5f7;
+    --bg-sidebar:       #ffffff;
+    --bg-navbar:        rgba(255, 255, 255, 0.90);
+    --glass-bg:         #ffffff;
+    --glass-bg-hover:   #f8f9fb;
+    --glass-bg-strong:  #f3f4f8;
+    --input-bg:         #f8f9fb;
+
+    /* --- Borders --- */
+    --glass-border:        #e2e8f0;
+    --glass-border-strong: #c9d3e0;
+
+    /* --- Blur (only needed in dark) --- */
+    --glass-blur:          none;
+    --navbar-blur:         none;
+    --sidebar-blur:        none;
+
+    /* --- Text --- */
+    --text-primary:   #000000;
+    --text-secondary: #4b5563;
+    --text-muted:     #9ca3af;
+
+    /* --- Shadows --- */
+    --card-shadow:       0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+    --card-shadow-hover: 0 4px 16px rgba(0,0,0,0.10);
+    --sidebar-shadow:    2px 0 12px rgba(0,0,0,0.06);
+    --navbar-shadow:     0 1px 4px rgba(0,0,0,0.06);
+    --dropdown-shadow:   0 8px 24px rgba(0,0,0,0.12);
+
+    /* --- Accent colors (shared both themes) --- */
+    --accent-red:    #F18F8E;
+    --accent-blue:   #4D85C0;
+    --accent-purple: #B689D8;
+    --accent-amber:  #FFB74D;
+    --accent-green:  #6BCB77;
+
+    /* --- Status backgrounds --- */
+    --status-danger-bg:  rgba(241, 143, 142, 0.10);
+    --status-blue-bg:    rgba(77,  133, 192, 0.10);
+    --status-purple-bg:  rgba(182, 137, 216, 0.10);
+    --status-amber-bg:   rgba(255, 183,  77, 0.10);
+    --status-green-bg:   rgba(107, 203, 119, 0.10);
+    --status-grey-bg:    rgba(0, 0, 0, 0.05);
+
+    /* --- Icon backgrounds in stat cards --- */
+    --stat-icon-opacity: 0.90;
+
+    /* --- Legacy aliases (backward-compat with older components) --- */
+    --color-primary-background:     var(--glass-bg);
+    --color-secondary-background:   var(--glass-bg);
+    --color-primary-text:           var(--text-primary);
+    --color-secondary-text:         var(--text-secondary);
+    --color-tertiary-text:          #ffffff;
+    --color-muted-text:             var(--text-muted);
+    --color-borders:                var(--glass-border);
+    --color-divider:                var(--glass-border);
+    --color-hover:                  var(--glass-bg-hover);
+    --color-button:                 var(--accent-blue);
+    --color-button-hover:           rgba(77, 133, 192, 0.85);
+    --color-button-primary-text:    #ffffff;
+    --color-button-disabled:        var(--glass-bg-strong);
+    --color-button-disabled-text:   var(--text-muted);
+    --color-accent-blue-app:        var(--status-blue-bg);
+    --color-secondary-text-app:     var(--accent-blue);
+    --color-accent-purple-app:      var(--status-purple-bg);
+    --color-accent-purple-text-app: var(--accent-purple);
+    --color-accent-grey-app:        var(--status-grey-bg);
+    --color-accent-grey-text-app:   var(--text-secondary);
+    --color-success-bg:             var(--status-green-bg);
+    --color-success-text:           var(--accent-green);
+    --color-warning-bg:             var(--status-amber-bg);
+    --color-warning-text:           var(--accent-amber);
+    --color-danger-bg:              var(--status-danger-bg);
+    --color-danger-text:            var(--accent-red);
+    --color-table-header:           var(--glass-bg-hover);
+    --color-blocked-bg:             rgba(241, 143, 142, 0.06);
+}
+
+/* =========================================================
+   DARK THEME OVERRIDES
+   ========================================================= */
+[data-theme="dark"] {
+    --bg-body:          #080808;
+    --btn-primary-text: #111827;
+    --bg-sidebar:       rgba(10, 10, 10, 0.75);
+    --bg-navbar:        rgba(10, 10, 10, 0.60);
+    --glass-bg:         rgba(255, 255, 255, 0.05);
+    --glass-bg-hover:   rgba(255, 255, 255, 0.09);
+    --glass-bg-strong:  rgba(255, 255, 255, 0.11);
+    --input-bg:         rgba(255, 255, 255, 0.04);
+
+    --glass-border:        rgba(255, 255, 255, 0.08);
+    --glass-border-strong: rgba(255, 255, 255, 0.16);
+
+    --glass-blur:    blur(24px);
+    --navbar-blur:   blur(24px);
+    --sidebar-blur:  blur(32px);
+
+    --text-primary:   #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.60);
+    --text-muted:     rgba(255, 255, 255, 0.35);
+
+    --card-shadow:       none;
+    --card-shadow-hover: none;
+    --sidebar-shadow:    none;
+    --navbar-shadow:     none;
+    --dropdown-shadow:   0 16px 40px rgba(0,0,0,0.50);
+
+    --status-grey-bg:  rgba(255, 255, 255, 0.06);
+    --color-blocked-bg: rgba(241, 143, 142, 0.05);
+    --color-table-header: transparent;
+}
+
+/* =========================================================
+   THEME TRANSITION ANIMATION
+   ========================================================= */
+
+.theme-animating,
+.theme-animating * {
+    transition: background 0.5s ease, background-color 0.5s ease,
+                color 0.45s ease, border-color 0.4s ease,
+                box-shadow 0.4s ease, opacity 0.35s ease !important;
+}
+
+/* =========================================================
+   PAGE LAYOUT
+   ========================================================= */
+
+.page {
+    padding: 24px;
+    animation: fadeIn 0.4s ease;
+    font-family: var(--font-family-main);
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.table-section {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: visible;
+    box-shadow: var(--card-shadow);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px 0;
+}
+
+.section-header h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: 0.2px;
+}
+
+.count-badge {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--glass-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+/* =========================================================
+   STAT CARDS
+   ========================================================= */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--card-shadow);
+}
+
+.stat-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-strong);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+.stat-info span {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.stat-info strong {
+    font-size: 22px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.users-bg   { background: var(--accent-blue); }
+.events-bg  { background: var(--accent-purple); }
+.cities-bg  { background: var(--accent-amber); }
+.blocked-bg { background: var(--accent-red); }
+
+/* =========================================================
+   TABLE CONTROLS
+   ========================================================= */
+
+.table-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.add-btn,
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--text-primary);
+    color: var(--btn-primary-text);
+    border: none;
+    border-radius: 8px;
+    margin: 10px 0;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-family: var(--font-family-main);
+    cursor: pointer;
+    transition: opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.add-btn:hover,
+.save-btn:hover {
+    opacity: 0.82;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.add-btn:disabled,
+.save-btn:disabled {
+    background: var(--glass-bg-strong);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glass-bg-strong);
+    color: var(--text-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    margin: 10px 0;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-family: var(--font-family-main);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.cancel-btn:hover {
+    background: var(--glass-bg-hover);
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+.form-inputs {
+    display: grid;
+    gap: 12px;
+}
+
+.form-inputs input {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-family: var(--font-family-main);
+    font-size: 14px;
+    transition: border-color 0.15s ease;
+}
+
+.form-inputs input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-inputs input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* =========================================================
+   COLLAPSIBLE FORM CONTAINER
+   ========================================================= */
+
+.add-form-container {
+    background: var(--glass-bg-hover);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px dashed var(--glass-border-strong);
+    margin: 12px 20px 16px;
+    animation: slideDown 0.25s ease;
+}
+
+.add-form-container h4 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font-family-main);
+    z-index: 1000;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--dropdown-shadow);
+}
+
+.toast.success {
+    background: var(--status-green-bg);
+    color: var(--accent-green);
+    border-color: rgba(107, 203, 119, 0.30);
+}
+
+.toast.error {
+    background: var(--status-danger-bg);
+    color: var(--accent-red);
+    border-color: rgba(241, 143, 142, 0.30);
+}
+
+/* =========================================================
+   CHART WIDGET
+   ========================================================= */
+
+.widget {
+    font-family: var(--font-family-main);
+}
+
+.widget h3 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 16px;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET (≤ 1024px)
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .page { padding: 16px; }
+    .summary-cards { gap: 12px; }
+    .section-header { padding: 16px 16px 0; }
+    .table-controls { padding: 12px 16px; }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .page { padding: 12px; }
+    .summary-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-card { padding: 14px; gap: 10px; }
+    .stat-icon { width: 38px; height: 38px; }
+    .stat-info strong { font-size: 18px; }
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 14px 0;
+    }
+    .table-controls {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 14px;
+        gap: 8px;
+    }
+    .add-form-container { margin: 10px 14px 14px; padding: 14px; }
+    .form-actions { justify-content: stretch; }
+    .form-actions .add-btn,
+    .form-actions .save-btn,
+    .form-actions .cancel-btn { flex: 1; justify-content: center; }
+}
+
+/* =========================================================
+   RESPONSIVE — SMALL PHONE (≤ 480px)
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .summary-cards { grid-template-columns: 1fr; }
+    .page-title { font-size: 17px; }
+    .stat-card { gap: 12px; }
+}

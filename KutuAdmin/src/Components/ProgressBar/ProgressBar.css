@@ -1,0 +1,32 @@
+.progress-bar-wrap {
+    position: relative;
+    height: 8px;
+    background: var(--glass-bg-hover);
+    border-radius: 4px;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    background: var(--accent-blue);
+}
+
+.progress-bar-fill.done {
+    background: var(--accent-blue);
+}
+
+.progress-bar-fill.error {
+    background: var(--accent-red);
+}
+
+.progress-bar-label {
+    position: absolute;
+    right: 4px;
+    top: -18px;
+    font-size: 11px;
+    color: var(--text-muted);
+}

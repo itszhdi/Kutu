@@ -1,0 +1,109 @@
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+}
+
+.filter-group-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.filters-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.filter-select {
+    padding: 6px 14px;
+    height: 34px;
+    width: 140px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    outline: none;
+    font-size: 13px;
+    font-family: var(--font-family-main);
+    color: var(--text-secondary);
+    cursor: pointer;
+    background: var(--input-bg);
+    transition: border-color 0.15s ease, background 0.15s ease;
+    appearance: none;
+}
+
+.filter-select:focus,
+.filter-select:hover {
+    border-color: var(--glass-border-strong);
+    background: var(--glass-bg-hover);
+    color: var(--text-primary);
+}
+
+.filter-select option {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+/* --- ИСПРАВЛЕННАЯ КНОПКА СБРОСА --- */
+.reset-filters-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    padding: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    font-family: var(--font-family-main);
+    box-sizing: border-box;
+}
+
+.reset-filters-btn:hover {
+    background: var(--status-danger-bg);
+    color: var(--accent-red);
+    border-color: rgba(241, 143, 142, 0.30);
+}
+
+.date-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.date-filter-sep {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.filter-date-input {
+    padding: 6px 10px;
+    height: 34px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    outline: none;
+    font-size: 13px;
+    font-family: var(--font-family-main);
+    color: var(--text-secondary);
+    background: var(--input-bg);
+    transition: border-color 0.15s ease, background 0.15s ease;
+    cursor: pointer;
+}
+
+.filter-date-input:focus,
+.filter-date-input:hover {
+    border-color: var(--glass-border-strong);
+    background: var(--glass-bg-hover);
+    color: var(--text-primary);
+}

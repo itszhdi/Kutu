@@ -1,0 +1,26 @@
+.git
+.gitignore
+.idea
+.vscode
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.venv
+venv
+env
+
+app_log.log
+*.log
+
+# Static media is bind-mounted from the host at runtime (see docker-compose.yml),
+# so there's no need to copy any of it into the image.
+static
+
+# Tests / docs are not needed inside the runtime image
+tests
+README.md

@@ -1,0 +1,146 @@
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-family: var(--font-family-main);
+    font-size: 14px;
+}
+
+.custom-table th {
+    background: var(--glass-bg-hover);
+    padding: 13px 16px;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--glass-border);
+    white-space: nowrap;
+}
+
+.custom-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--glass-border);
+    vertical-align: middle;
+    color: var(--text-primary);
+}
+
+.custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.custom-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.custom-table tbody tr:hover {
+    background: var(--glass-bg-hover);
+}
+
+/* Blocked row */
+.row-blocked {
+    opacity: 0.50;
+}
+
+/* Clickable row */
+.row-clickable {
+    cursor: pointer;
+}
+
+.row-blocked td {
+    color: var(--text-muted);
+}
+
+/* Actions column */
+.actions-header,
+.actions-cell {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 4px;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background 0.15s ease, transform 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn:hover {
+    background: var(--glass-bg-hover);
+    transform: translateY(-1px);
+}
+
+.block-btn         { color: var(--text-primary); }
+.block-btn.unblock { color: var(--accent-blue); }
+.delete-btn        { color: var(--accent-red); }
+.edit-btn          { color: var(--text-secondary); }
+
+/* Badges */
+.badge {
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Role badges (class name = role value) */
+.badge.USER         { background: var(--status-blue-bg);   color: var(--accent-blue);   }
+.badge.ADMIN        { background: var(--status-purple-bg);  color: var(--accent-purple); }
+.badge.ORGANISATOR  { background: var(--status-amber-bg);   color: var(--accent-amber);  }
+
+/* Boolean badges */
+.badge.ACTIVE       { background: var(--status-green-bg);   color: var(--accent-green);  }
+.badge.INACTIVE     { background: var(--status-danger-bg);  color: var(--accent-red);    }
+
+/* ---- Pagination ---- */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+    border-top: 1px solid var(--glass-border);
+    gap: 16px;
+}
+
+.page-btn {
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.15s ease, color 0.15s ease;
+    color: var(--text-secondary);
+    font-family: var(--font-family-main);
+    font-size: 13px;
+}
+
+.page-btn:hover:not(:disabled) {
+    background: var(--glass-bg-hover);
+    color: var(--text-primary);
+}
+
+.page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.page-numbers {
+    font-size: 13px;
+    color: var(--text-muted);
+}

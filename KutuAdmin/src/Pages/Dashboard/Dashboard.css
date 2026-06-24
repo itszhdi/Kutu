@@ -1,0 +1,182 @@
+.dashboard-container {
+    padding: 24px;
+    animation: fadeIn 0.4s ease;
+    font-family: var(--font-family-main);
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.dashboard-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 32px 0 16px;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* ---- Category effectiveness table ---- */
+
+.cat-eff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-family: var(--font-family-main);
+}
+
+.cat-eff-table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--glass-border);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+.cat-eff-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+
+.cat-eff-table tbody tr:hover {
+    background: var(--glass-bg-hover, rgba(0,0,0,0.03));
+}
+
+.cat-eff-table__delta--pos { color: var(--accent-green, #6BCB77); font-weight: 600; }
+.cat-eff-table__delta--neg { color: var(--accent-red,   #F18F8E); font-weight: 600; }
+
+.cat-eff-empty {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ---- Retention cohort heatmap ---- */
+
+.retention-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+    font-size: 12px;
+    font-family: var(--font-family-main);
+}
+
+.retention-table th {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 11px;
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.retention-table th:first-child,
+.retention-table td:first-child {
+    text-align: left;
+    color: var(--text-primary);
+    padding-right: 12px;
+    font-size: 12px;
+}
+
+.retention-table td {
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.retention-table__cohort-size {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* ---- Demo mode toggle ---- */
+
+.demo-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 183, 77, 0.18);
+    border: 1px solid rgba(255, 183, 77, 0.5);
+    color: #FFB74D;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+.demo-banner:hover { background: rgba(255, 183, 77, 0.28); }
+
+.demo-toggle {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--glass-border);
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+}
+.demo-toggle:hover { color: var(--text-primary); border-color: var(--text-muted); }
+
+/* ---- Loading / empty ---- */
+
+.dashboard-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1200px) {
+    .charts-grid--three { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1100px) {
+    .charts-grid { grid-template-columns: 1fr; }
+    .charts-grid--three { grid-template-columns: 1fr; }
+    .full-width { grid-column: 1; }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container { padding: 12px; }
+    .section-title { margin: 24px 0 12px; }
+    .dashboard-header { flex-direction: column; align-items: flex-start; }
+}

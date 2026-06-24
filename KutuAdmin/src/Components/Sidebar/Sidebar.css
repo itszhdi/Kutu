@@ -1,0 +1,149 @@
+.mainSidebarContainer {
+    position: sticky;
+    top: 0;
+    width: var(--sidebar-width, 240px);
+    height: 100vh;
+    flex-shrink: 0;
+    font-family: var(--font-family-main);
+    background: var(--bg-sidebar);
+    backdrop-filter: var(--sidebar-blur);
+    -webkit-backdrop-filter: var(--sidebar-blur);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--glass-border);
+    box-shadow: var(--sidebar-shadow);
+    transition: background 0.3s ease;
+}
+
+.ulContainer {
+    padding: 28px 10px 10px;
+}
+
+.menu {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    padding: 0 15px 12px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.liContainer {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    margin-bottom: 2px;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+}
+
+.liContainer:hover {
+    background: var(--glass-bg-hover);
+}
+
+.sidebarIcons {
+    font-size: 18px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+}
+
+.itemName {
+    margin-left: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
+}
+
+/* Active nav item */
+.activeItem {
+    background: var(--status-blue-bg) !important;
+    border-left-color: var(--accent-blue) !important;
+}
+
+.activeItem .sidebarIcons,
+.activeItem .itemName {
+    color: var(--accent-blue);
+}
+
+/* ---- Bottom section ---- */
+
+.sidebarBottom {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.adminProfileNavigate,
+.adminLogOut {
+    width: 100%;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.15s ease;
+}
+
+.adminProfileNavigate:hover,
+.adminLogOut:hover {
+    background: var(--glass-bg-hover);
+}
+
+.adminProfileNavigateIcon,
+.adminLogOutIcon {
+    font-size: 18px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.adminLogOutIcon {
+    color: var(--accent-red);
+    opacity: 0.70;
+}
+
+.adminLogOut:hover .adminLogOutIcon {
+    opacity: 1;
+}
+
+.adminProfileNavigateText,
+.adminLogOutText {
+    margin-left: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.adminLogOutText {
+    color: var(--accent-red);
+    opacity: 0.70;
+}
+
+.adminLogOut:hover .adminLogOutText {
+    opacity: 1;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1024px) {
+    .mainSidebarContainer { width: 180px; }
+    .itemName, .adminProfileNavigateText, .adminLogOutText { font-size: 13px; }
+}
+
+@media (max-width: 768px) {
+    .mainSidebarContainer { width: 64px; }
+    .itemName, .adminProfileNavigateText, .adminLogOutText { display: none; }
+    .liContainer, .adminProfileNavigate, .adminLogOut {
+        justify-content: center;
+        padding: 10px 0;
+    }
+    .menu { text-align: center; padding: 0 0 12px; font-size: 0; }
+    .sidebarBottom { padding: 10px 0; }
+}
